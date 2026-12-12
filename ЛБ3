@@ -1,0 +1,32 @@
+#include <iostream>
+using namespace std;
+/// <summary>
+/// Вычисляется скорость по известным расстоянию и времени.
+/// </summary>
+/// <param name="d">Расстояние в метрах</param>
+/// <param name="t">Время в сек</param>
+/// <returns>Скорость в м/с</returns>
+/// <remarks>Если время равно 0 то возвращает 0</remarks>
+double s(double d, double t) {
+setlocale(LC_ALL, "Russian");
+
+if (t == 0.0) {
+	cout << "время не должно быть рано нулю" << endl;
+	return 0.0;
+}
+return d / t;
+}
+/// <summary>
+/// Точка входа в программу
+/// </summary>
+/// <returns></returns>
+int main(){
+setlocale(LC_ALL, "Russian");
+double d, t;
+cout << "введите расстояние (в метрах): ";
+cin >> d;
+cout << "время (в секундах): ";
+cin >> t;
+double speed = s(d, t);
+cout << "скорость: " << speed << "м/с" << endl;
+}
