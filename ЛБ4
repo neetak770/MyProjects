@@ -1,0 +1,122 @@
+#include <iostream>
+#include <string>
+#include <windows.h>
+#include <fstream>
+#include <limits>
+#include <clocale>
+#include <cstdlib>
+using namespace std;
+
+bool isValidColor(const string& color) {
+    return color == "red" || color == "blue" || color == "green" || color == "yellow" || color == "white";
+}
+
+void setcolor(const string& color) {
+    if (color == "red") {
+        system("color 4F");
+    }
+    else if (color == "blue") {
+        system("color 1F");
+    }
+    else if (color == "green") {
+        system("color 2F");
+    }
+    else if (color == "yellow") {
+        system("color 6F");
+    }
+    else if (color == "white") {
+        system("color 7F");
+    }
+    else {
+        system("color 0F");
+    }
+}
+void inputcolor(string& color) {
+    setlocale(LC_ALL, "Russian");
+    do {
+        cout << "Введите цвет фона " << "(red/blue/green/yellow/white): ";
+        getline(cin, color);
+
+        if (!isValidColor(color)) {
+            cout << "Ошибка! Введите цвет из списка.\n";
+        }
+    } while (!isValidColor(color));
+}
+
+bool saveSetting(const string& subject, const string& color) {
+    setlocale(LC_ALL, "Russian");
+    ofstream fout("settings.txt");
+
+    if (!fout.is_open()) {
+        cout << "Ошибка";
+        return false;
+    }
+    fout << subject << endl;
+    fout << color << endl;
+    if (!fout) {
+        cout << "Ошибка";
+        return false;
+    }
+    return true;
+}
+int main() {
+    setlocale(LC_ALL, "Russian");
+    system("chcp 650001");
+    string subject;
+    string color;
+
+    ifstream fin("settings.txt");
+
+    if (fin.is_open()) {
+        getline(fin, subject);
+        getline(fin, color);
+        fin.close();
+        if (subject.empty() || !isValidColor(color)) {
+            cout << "!!!";
+
+            cout << "Введите школьный предмет: ";
+            getline(cin, subject);
+            inputcolor(color);
+
+            if (!saveSetting(subject, color)) {
+                return 1;
+            }
+        }
+        else {
+            cout << "тек предмет: " << subject << endl;
+            cout << "тек цвет фона: " << color << endl;
+
+            cout << "Хотите изменить данные (y/n)";
+            char choice;
+            cin >> choice;
+            cin.ignore((numeric_limits<streamsize>::max)(), '\n');
+
+            if (choice == 'y' || choice == 'Y') {
+                cout << "Введите новый предмет: ";
+                getline(cin, subject);
+
+                inputcolor(color);
+
+                if (!saveSetting(subject, color)) {
+                    return 1;
+                }
+                cout << "Данные обновлены: " << endl;
+            }
+        }
+    }
+    else {
+        cout << "Введите школьный предмет: ";
+        getline(cin, subject);
+
+        inputcolor(color);
+
+        if (!saveSetting(subject, color)) {
+            return 1;
+        }
+        cout << "Данные сохранены" << endl;
+    }
+    setcolor(color);
+
+    cout << "любимый предмет: " << subject << endl;
+    return 0;
+}
