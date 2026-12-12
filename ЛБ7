@@ -1,0 +1,47 @@
+#include <iostream>
+using namespace std;
+
+static double degreesToRadians(double degrees) {
+	return degrees * (3.1415 / 180);
+}
+
+static double radiansToDegrees(double radians) {
+	return radians * (180 / 3.1415);
+}
+
+static double complementaryAngle(double angle) {
+	return 90 - angle;
+}
+
+static double supplementaryAngle(double angle) {
+	return 180 - angle;
+}
+
+int main() {
+	setlocale(LC_ALL, "Russian");
+	double angle;
+	int choice;
+
+	cout << "выберите единицу измерения" << endl;
+	cout << "1 - градусы" << endl << "2 - радианы" << endl;
+	cin >> choice;
+
+	cout << "введите угол: ";
+	cin >> angle;
+	
+	if (choice == 1) {
+		cout << "угол в радианах: " << degreesToRadians(angle) << endl;
+		cout << "доп угол: " << complementaryAngle(angle) << " градусов" << endl;
+		cout << "смеж. угол " << supplementaryAngle(angle) << " градусов" << endl;
+	}
+	else if (choice == 2) {
+		cout << "угол в градусах: " << radiansToDegrees(angle) << endl;
+		double degrees = radiansToDegrees(angle);
+		cout << "доп угол: " << complementaryAngle(angle) << "градусов" << endl;
+		cout << "смеж. угол" << supplementaryAngle(angle) << "градусов" << endl;
+	}
+	else {
+		cout << "неверный выбор";
+	}
+	return 0;
+}
