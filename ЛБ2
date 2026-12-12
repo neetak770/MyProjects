@@ -1,0 +1,14 @@
+#include <iostream> 	
+using namespace std;
+
+void a(int b) {
+    if (b > 10)
+        return;
+
+    cout << b << " ";
+    a(b + 1);
+}
+int main() {
+    a(1);
+    system("pause");
+}
