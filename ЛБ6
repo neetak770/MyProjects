@@ -1,0 +1,52 @@
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+class RangeWorker {
+private:
+	int min, max;
+
+public:
+	void setRange(int a, int b) {
+		min = a;
+		max = b;
+	}
+	void generateNumbers(int count) {
+		for (int i = 0; i < count; i++) {
+			int number = min + rand() % (max - min + 1);
+			cout << number << " ";
+		}
+		cout << endl;
+	}
+	bool IsInRange(int num) {
+		return num >= min && num <= max;
+	}
+	int getRangeLenght() {
+		return max - min + 1;
+	}
+};
+
+int main() {
+	setlocale(LC_ALL, "Russian");
+	srand(time(0));
+	RangeWorker r;
+	int a, b;
+	int count;
+	int num;
+	cout << "Введите начало диапозона: ";
+	cin >> a;
+	cout << "Введите конец диапозона: ";
+	cin >> b;
+	if (a > b) {
+		cout << "!!!";
+		return 0;
+	}
+	r.setRange(a, b);
+	cout << "Сколько чисел сгенерировать?  ";
+	cin >> count;
+	cout << "Случайные числа: ";
+	r.generateNumbers(count);
+	cout << "Длина диапозона: " << r.getRangeLenght();
+	return 0;
+}
